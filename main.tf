@@ -92,6 +92,33 @@ module "instances" {
   }
 }
 
+# module "beanstalk_admin" {
+#   source = "./modules/beanstalk-admin"
+#   providers = {
+#     aws = aws.ap-southeast-1
+#   }
+
+#   name = "personalweb-admin"
+
+#   # Secrets come from HCP Terraform workspace variables.
+#   supabase_url              = var.supabase_url
+#   supabase_anon_key         = var.supabase_anon_key
+#   supabase_service_role_key = var.supabase_service_role_key
+#   admin_allowed_emails      = var.admin_allowed_emails
+# }
+
+module "lambda_ap_southeast_1" {
+  source = "./modules/lambda-ap-southeast-1"
+  providers = {
+    aws = aws.ap-southeast-1
+  }
+}
+module "lambda_ap_southeast_3" {
+  source = "./modules/lambda-ap-southeast-3"
+  providers = {
+    aws = aws.ap-southeast-3
+  }
+}
 resource "aws_ses_template" "my-report" {
   provider = aws.ap-southeast-3
 

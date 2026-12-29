@@ -1,0 +1,32 @@
+name: lambda-modules
+on:
+  push:
+    paths:
+      - "modules/lambda-ap-southeast-*/**"
+      - ".github/workflows/lambda-modules.yml"
+  pull_request:
+    paths:
+      - "modules/lambda-ap-southeast-*/**"
+      - ".github/workflows/lambda-modules.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        module: [lambda-ap-southeast-1, lambda-ap-southeast-3]
+    defaults:
+      run:
+        working-directory: modules/${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~> 1.9"
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+      - run: terraform test
